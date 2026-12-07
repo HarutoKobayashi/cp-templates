@@ -254,9 +254,8 @@ template <class A, class N> ll power(A a, N n) {
             if (e & 1) {
                 res *= a;
             }
-
-            a *= a;
             e >>= 1;
+            if (e) a *= a;
         }
         return res.val();
     } else {
@@ -268,12 +267,13 @@ template <class A, class N> ll power(A a, N n) {
             if (e & 1) {
                 res *= x;
             }
-            x *= x;
             e >>= 1;
+            if (e) x *= x;
         }
         return res;
     }
 }
+
 template <class A, class N, class M> ll power(A a_, N n_, M mod_) {
     ll a = integer_value(a_);
     ll n = integer_value(n_);
@@ -1614,7 +1614,27 @@ struct RollingHash {
         return sub(hash[r], mul(hash[l], pow_base(r - l)));
     }
 };
-
+// struct RollingHash {
+//     vector<ull> hash;
+//
+//     RollingHash(vector<ll> s) : hash(s.size() + 1) {
+//
+//         ensure_power(s.size());
+//
+//         for (size_t i = 0; i < s.size(); i++) {
+//             hash[i + 1] = add(mul(hash[i], base()), s[i]);
+//         }
+//     }
+//
+//     /**
+//      * @brief s[l, r) のハッシュを返す。
+//      *
+//      * @complexity O(1)
+//      */
+//     ull get(size_t l, size_t r) const {
+//         return sub(hash[r], mul(hash[l], pow_base(r - l)));
+//     }
+// };
 } // namespace rolling_hash
 
 template <class T> struct CoordinateCompression {
@@ -2485,6 +2505,19 @@ struct Matrix {
     friend bool operator!=(const Matrix& a, const Matrix& b) { return !(a == b); }
 };
 
+template<class T> using vec2 = vector<vector<T>>;
+template<class T> using vec3 = vector<vec2<T>>;
+template<class T> using vec4 = vector<vec3<T>>;
+
+template<class T, class Head, class... Tail>
+auto vec(Head n, Tail... rest) {
+    if constexpr (sizeof...(Tail) == 0) return T(n);
+    else {
+        auto in = vec<T>(rest...);
+        return vector<decltype(in)>(n, in);
+    }
+}
+
 // --- END SOURCE: https://github.com/HarutoKobayashi/cp-templates/cpp/all-in-one.cpp ---
 
 /* memo */
@@ -2494,8 +2527,6 @@ struct Matrix {
 // Comb<mint> C(2 * power(10, 6) + 30ll);
 // CoordinateCompression<ll> cc(A); // A は unique でなくても、unsorted でもよい
 // cc.encode / cc.decode
-
-
 
 int main() {
     ios::sync_with_stdio(false);
