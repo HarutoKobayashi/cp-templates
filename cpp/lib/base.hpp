@@ -1,15 +1,15 @@
 #pragma once
 
+// --- BEGIN SOURCE: https://github.com/HarutoKobayashi/cp-templates/blob/main/cpp/lib/base.hpp ---
+
 #include <debug.hpp>
 
-// Load local debug support before the global shorthand macros.
 #include <atcoder/all>
 #include <bits/stdc++.h>
 #include <cassert>
 
 using namespace std;
 
-// def
 #define all(x) (x).begin(), (x).end()
 #define rall(x) (x).rbegin(), (x).rend()
 #define elif else if
@@ -29,3 +29,4 @@ using u128 = __uint128_t;
 
 using std::views::keys;
 using std::views::values;
+

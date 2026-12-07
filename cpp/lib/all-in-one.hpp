@@ -1,7 +1,5 @@
 #pragma once
 
-// --- BEGIN SOURCE: https://github.com/HarutoKobayashi/cp-templates/cpp/all-in-one.cpp ---
-
 #include <template.hpp>
 #include <math/combination.hpp>
 #include <math/prime.hpp>
@@ -23,4 +21,3 @@
 #include <graph/hld_segtree.hpp>
 #include <geometry/arg_sort.hpp>
 
-// --- END SOURCE: https://github.com/HarutoKobayashi/cp-templates/cpp/all-in-one.cpp ---

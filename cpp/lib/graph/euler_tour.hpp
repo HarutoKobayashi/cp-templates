@@ -60,15 +60,23 @@ euler_tour(ll n, const vector<vector<ll>> &graph, int root = 0) {
 
     return {order, tin, tout, par, dep, size};
 }
-/** LCA 用の長さ 2n-1 の Euler Tour を作る。
- * Returns:
- * tour  : Euler Tour の頂点列。長さ 2n-1
- * first : first[v] は tour 中に v が最初に現れる位置
- * dep   : root からの深さ
- * Complexity: O(n)
- **/
+
+/**
+ * @brief LCA 用の長さ 2N-1 の Euler Tour を構築する。
+ *
+ * @return (tour, first, dep)
+ * - tour : Euler Tour の頂点列
+ * - first : 各頂点が tour に最初に現れる位置
+ * - dep : 根からの深さ
+ *
+ * @note 時間・空間計算量 O(N)。
+ */
+template <class I>
 tuple<vector<int>, vector<int>, vector<int>>
-euler_tour_lca(int n, const vector<vector<int>> &graph, int root = 0) {
+euler_tour_lca(int n, const vector<vector<I>> &graph, int root = 0) {
+    assert(n > 0 && 0 <= root && root < n);
+    assert(graph.size() == n);
+
     vector<int> par(n, -1);
     vector<int> dep(n, 0);
     vector<int> first(n);
