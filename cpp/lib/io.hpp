@@ -2,10 +2,6 @@
 
 #include <base.hpp>
 
-// ============================================================
-// modint の入出力
-// ============================================================
-
 // static_modint
 template <int MOD>
 istream &operator>>(istream &is, atcoder::static_modint<MOD> &x) {
@@ -31,10 +27,6 @@ template <int id>
 ostream &operator<<(ostream &os, const atcoder::dynamic_modint<id> &x) {
     return os << x.val();
 }
-
-// ============================================================
-// 出力
-// ============================================================
 
 template <class T>
 concept StringLike = same_as<remove_cvref_t<T>, string> ||
@@ -99,11 +91,6 @@ template <class... Args> void print(const Args &...args) {
         print(__VA_ARGS__);                                                    \
         return 0;                                                              \
     } while (0)
-
-
-// ============================================================
-// 入力
-// ============================================================
 
 /**
  * @brief vector の各要素を順に入力する。

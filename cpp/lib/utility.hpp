@@ -2,10 +2,6 @@
 
 #include <base.hpp>
 
-// ============================================================
-// range
-// ============================================================
-
 // 引数を ll 型に統一
 template <class T> constexpr ll range_arg(T x) {
     if constexpr (requires { x.val(); }) {
@@ -85,10 +81,6 @@ template <class A, class B, class C> constexpr auto range(A l, B r, C s) {
 template <class C> constexpr ll len(C &&c) {
     return static_cast<ll>(std::ranges::size(c));
 }
-
-// ============================================================
-// 最大値・最小値・総和
-// ============================================================
 
 namespace utility_detail {
 template <class V, class Key, class Ref>
@@ -249,10 +241,6 @@ auto asum(R &&r, Init init = {}) {
     return ans;
 }
 
-// ============================================================
-// コンテナの変換
-// ============================================================
-
 /**
  * @brief range の全要素を vector にコピーする。
  * @param r 変換元の range
@@ -276,10 +264,6 @@ auto to_vector(R &&r) {
     for (auto &&x : r) res.emplace_back(x);
     return res;
 }
-
-// ============================================================
-// ソート・反転・重複除去
-// ============================================================
 
 /**
  * @brief 要素を key の昇順に並べた vector を返す。
@@ -369,10 +353,6 @@ auto sorted_indices(R &&r, Key key = {}) {
     return res;
 }
 
-// ============================================================
-// ビット操作
-// ============================================================
-
 namespace utility_detail {
 
 template <class T> constexpr auto unsigned_abs(T x) {
@@ -396,10 +376,6 @@ template <class T> constexpr int bit_length(T x) {
     return std::bit_width(utility_detail::unsigned_abs(x));
 }
 
-// ============================================================
-// 最小値・最大値の更新
-// ============================================================
-
 constexpr bool chmin(auto &a, const auto &b) {
     if (b < a) {
         a = b;
@@ -414,10 +390,6 @@ constexpr bool chmax(auto &a, const auto &b) {
     }
     return false;
 }
-
-// ============================================================
-// vector
-// ============================================================
 
 namespace utility_detail {
 
@@ -478,7 +450,6 @@ private:
     }
 };
 
-// fill で再帰的に辿るコンテナは vector のみに限定する。
 template <class T>
 struct vector_traits {
     static constexpr bool is_vector = false;

@@ -1,7 +1,5 @@
 #pragma once
 
-// --- BEGIN SOURCE: https://github.com/HarutoKobayashi/cp-templates/blob/main/cpp/lib/base.hpp ---
-
 #include <debug.hpp>
 
 #include <atcoder/all>
