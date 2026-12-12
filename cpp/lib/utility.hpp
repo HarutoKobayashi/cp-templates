@@ -504,3 +504,8 @@ template <class T, class Alloc, class V = typename utility_detail::vector_traits
 void fill(vector<T, Alloc> &a, const V &x) {
     utility_detail::fill_vector(a, x);
 }
+
+constexpr bool in_range(ll x, pair<ll, ll> range) {
+    return range.first <= x && x < range.second;
+}
+
